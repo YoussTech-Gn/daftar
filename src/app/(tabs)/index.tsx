@@ -107,7 +107,7 @@ export default function HomeScreen() {
             <Pill
               label={t('customersInDebt', { count: summary.customersInDebt })}
               className="bg-credit-soft"
-              textClassName="text-credit"
+              textClassName="text-credit-ink"
             />
           ) : null}
         </View>
@@ -129,7 +129,7 @@ export default function HomeScreen() {
           <View className="h-px bg-line" />
           <View className={`gap-4 ${dir}`}>
             <View className="flex-1 gap-0.5">
-              <Txt weight="600" className="text-xs text-credit" style={{ textAlign: isRTL ? 'right' : 'left' }}>
+              <Txt weight="600" className="text-xs text-credit-ink" style={{ textAlign: isRTL ? 'right' : 'left' }}>
                 {t('creditsToday')}
               </Txt>
               <AmountDisplay
