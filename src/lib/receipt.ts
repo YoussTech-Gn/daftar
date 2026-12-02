@@ -11,7 +11,7 @@ export interface ReceiptInput {
   kind: EntryKind;
   amount: number;
   items: string;
-  newBalance: number;
+  newBalance: number | null;
 }
 
 export interface ReceiptPayload {
@@ -25,7 +25,7 @@ export interface ReceiptPayload {
 /** Builds plain-text WhatsApp & SMS receipt URLs after saving an entry, or null if customer has no phone. */
 export function buildReceiptPayload(input: ReceiptInput): ReceiptPayload | null {
   const { t, money, customer } = input;
-  if (!customer.phone) return null;
+  if (!customer.phone || input.newBalance === null) return null;
 
   const shop = input.shopName || t('appName');
   const amount = money(input.amount);
