@@ -60,12 +60,22 @@ function OperationForm({
   const [method, setMethod] = useState<PaymentMethod>('cash');
   const [customers, setCustomers] = useState<CustomerWithBalance[]>([]);
   const [saving, setSaving] = useState(false);
+  const [customerLoadState, setCustomerLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
-    listCustomers(db).then((list) =>
-      setCustomers([...list].sort((a, b) => (b.lastActivityAt ?? 0) - (a.lastActivityAt ?? 0))),
-    );
-  }, [db]);
+    let active = true;
+    listCustomers(db)
+      .then((list) => {
+        if (!active) return;
+        setCustomers([...list].sort((a, b) => (b.lastActivityAt ?? 0) - (a.lastActivityAt ?? 0)));
+        setCustomerLoadState('ready');
+      })
+      .catch(() => {
+        if (active) setCustomerLoadState('error');
+      });
+    return () => { active = false; };
+  }, [db, loadAttempt]);
 
   // The pre-selected client comes first so it is always visible in the chip row.
   const chips = useMemo(() => {
@@ -107,8 +117,8 @@ function OperationForm({
     bumpLedger();
     closeOperation();
     setSaving(false);
-    showToast(t('opSaved', { amount: money(amount), name: selected.name }));
     const updated = await getCustomer(db, selected.id).catch(() => null);
+    showToast(updated ? t('opSaved', { amount: money(amount), name: selected.name }) : t('receiptBalanceUnavailable'));
     onReceipt(
       buildReceiptPayload({
         t,
@@ -119,7 +129,7 @@ function OperationForm({
         kind,
         amount,
         items: '',
-        newBalance: updated?.balance ?? 0,
+        newBalance: updated?.balance ?? null,
       }),
     );
   }
@@ -132,12 +142,21 @@ function OperationForm({
         value={kind}
         onChange={setKind}
         options={[
-          { value: 'credit', label: t('opCredit'), activeClassName: 'text-credit' },
+          { value: 'credit', label: t('opCredit'), activeClassName: 'text-credit-ink' },
           { value: 'payment', label: t('opPayment'), activeClassName: 'text-payment' },
         ]}
       />
 
-      {customers.length === 0 ? (
+      {customerLoadState === 'loading' ? (
+        <Txt className="text-sm text-ink-2">{t('customersLoading')}</Txt>
+      ) : customerLoadState === 'error' ? (
+        <View className="gap-2">
+          <Txt className="text-sm text-danger">{t('customersLoadFailed')}</Txt>
+          <Pressable accessibilityRole="button" onPress={() => { setCustomerLoadState('loading'); setLoadAttempt((n) => n + 1); }} className="min-h-[48px] justify-center">
+            <Txt className="text-sm text-accent">{t('tryAgain')}</Txt>
+          </Pressable>
+        </View>
+      ) : customers.length === 0 ? (
         <Txt className="text-sm text-ink-2">{t('opNoClients')}</Txt>
       ) : (
         <ScrollView

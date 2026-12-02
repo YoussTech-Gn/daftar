@@ -7,6 +7,12 @@ export const LANGUAGES: { code: Language; label: string; rtl: boolean }[] = [
 ];
 
 const en = {
+  customersLoading: 'Loading customers…',
+  customersLoadFailed: 'Could not load customers.',
+  tryAgain: 'Try again',
+  closeSheet: 'Close',
+  receiptBalanceUnavailable: 'Saved. Balance unavailable; receipt not prepared. Check the customer before sharing.',
+
   lastTryBeforeLock: 'One more mistake and entry pauses.',
   tooManyTriesTitle: 'Too many wrong PINs',
   tooManyTriesBody: 'To protect your ledger, wait before trying again. Each new mistake makes the wait longer.',
@@ -312,6 +318,12 @@ export type TranslationKey = keyof typeof en;
 type Dictionary = Record<TranslationKey, string>;
 
 const fr: Dictionary = {
+  customersLoading: 'Chargement des clients…',
+  customersLoadFailed: 'Impossible de charger les clients.',
+  tryAgain: 'Réessayer',
+  closeSheet: 'Fermer',
+  receiptBalanceUnavailable: 'Enregistré. Solde indisponible ; reçu non préparé. Vérifiez le client avant le partage.',
+
   lastTryBeforeLock: 'Encore une erreur et la saisie sera mise en pause.',
   tooManyTriesTitle: 'Trop de codes incorrects',
   tooManyTriesBody: 'Pour protéger votre cahier, attendez avant de réessayer. Chaque nouvelle erreur allonge l’attente.',
@@ -602,6 +614,12 @@ const fr: Dictionary = {
 };
 
 const ar: Dictionary = {
+  customersLoading: 'جارٍ تحميل العملاء…',
+  customersLoadFailed: 'تعذّر تحميل العملاء.',
+  tryAgain: 'إعادة المحاولة',
+  closeSheet: 'إغلاق',
+  receiptBalanceUnavailable: 'تم الحفظ. الرصيد غير متاح ولم يُجهّز الإيصال. تحقّق من العميل قبل المشاركة.',
+
   lastTryBeforeLock: 'خطأ آخر وسيتوقف الإدخال مؤقتاً.',
   tooManyTriesTitle: 'محاولات خاطئة كثيرة',
   tooManyTriesBody: 'لحماية دفترك، انتظر قبل المحاولة مجدداً. كل خطأ جديد يطيل الانتظار.',
