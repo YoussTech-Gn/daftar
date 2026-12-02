@@ -65,7 +65,6 @@ function OperationForm({
 
   useEffect(() => {
     let active = true;
-    setCustomerLoadState('loading');
     listCustomers(db)
       .then((list) => {
         if (!active) return;
@@ -153,7 +152,7 @@ function OperationForm({
       ) : customerLoadState === 'error' ? (
         <View className="gap-2">
           <Txt className="text-sm text-danger">{t('customersLoadFailed')}</Txt>
-          <Pressable accessibilityRole="button" onPress={() => setLoadAttempt((n) => n + 1)} className="min-h-[48px] justify-center">
+          <Pressable accessibilityRole="button" onPress={() => { setCustomerLoadState('loading'); setLoadAttempt((n) => n + 1); }} className="min-h-[48px] justify-center">
             <Txt className="text-sm text-accent">{t('tryAgain')}</Txt>
           </Pressable>
         </View>
