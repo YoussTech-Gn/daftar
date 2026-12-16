@@ -108,7 +108,7 @@ export default function CustomersScreen() {
               onChange={setFilter}
               options={[
                 { value: 'all', label: t('filterAll') },
-                { value: 'owes', label: t('filterOwesShort'), activeClassName: 'text-credit' },
+                { value: 'owes', label: t('filterOwesShort'), activeClassName: 'text-credit-ink' },
                 { value: 'settled', label: t('filterSettled') },
                 { value: 'advance', label: t('filterAdvance'), activeClassName: 'text-payment' },
               ]}

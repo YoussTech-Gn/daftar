@@ -104,11 +104,11 @@ export function Sheet({
   children: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
-  const { isRTL } = useApp();
+  const { isRTL, t } = useApp();
   return (
     <Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
       <View className="flex-1 justify-end">
-        <Pressable accessibilityLabel="close" className="absolute inset-0 bg-black/40" onPress={onClose} />
+        <Pressable accessibilityRole="button" accessibilityLabel={t('closeSheet')} className="absolute inset-0 bg-black/40" onPress={onClose} />
         <View
           className="rounded-t-[28px] border border-line bg-surface-solid px-4 pt-2"
           style={{ paddingBottom: Math.max(insets.bottom, 12) + 8 }}>

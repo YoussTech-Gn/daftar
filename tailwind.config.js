@@ -27,6 +27,7 @@ module.exports = {
         accent: v('accent'),
         'accent-soft': v('accent-soft'),
         credit: v('credit'),
+        'credit-ink': v('credit-ink'),
         'credit-soft': v('credit-soft'),
         payment: v('payment'),
         'payment-soft': v('payment-soft'),
