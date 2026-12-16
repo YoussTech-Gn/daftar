@@ -13,12 +13,16 @@ in francophone West Africa and the Arabic-speaking world. It replaces the paper 
 
 The app never holds or moves money — it only records it.
 
+## Screenshots
+
+[Home](docs/screenshots/01-home.png) · [Customer ledger](docs/screenshots/02-customer.png) · [Credit entry](docs/screenshots/03-credit-money.png) · [Arabic home screen](docs/screenshots/07-home-arabic.png)
+
 ## Run it in Expo Go
 
 ```bash
 cd daftar
-npm install
-npx expo start
+npm ci
+npm start
 ```
 
 Scan the QR code with **Expo Go** (Android) or the Camera app (iOS).
@@ -38,11 +42,10 @@ Scan the QR code with **Expo Go** (Android) or the Camera app (iOS).
 src/
   app/                Expo Router screens (file = route)
     _layout.tsx       DB provider, settings provider, onboarding / PIN gate, stack
-    index.tsx         Home: totals, customer list, search
+    (tabs)/           Home, customers, reports, and more
     customer/[id].tsx Customer ledger, credit / payment buttons, WhatsApp reminder
     customer/form.tsx Add / edit customer (modal)
     entry/new.tsx     New credit or payment (modal)
-    settings.tsx      Shop, language, currency, PIN, export / backup / restore
     pin-setup.tsx     Choose + confirm PIN (modal)
   components/         UI kit (RTL-aware Txt / Row, Button, Field, Chip, Avatar, PinPad)
   db/                 SQLite migrations + repository (all SQL lives here)
@@ -51,7 +54,7 @@ src/
   lib/                File export / share / restore
   screens/            Non-route screens (onboarding, lock)
   security/           PIN hashing (expo-crypto) + storage (expo-secure-store)
-  state/              App settings context (language, currency, shop, i18n helpers)
+  state/              App settings store, session state, and ledger refresh
 docs/
   decisions/          One file per technical / product decision
   prompts/            One file per prompt that shaped this project
@@ -59,5 +62,6 @@ docs/
 ```
 
 ## Key technical choices
-See `docs/decisions/`. In short: Expo SDK 58 + Expo Router + strict TypeScript, `expo-sqlite`
-with versioned migrations, money stored as **integer minor units**, no backend.
+Expo Router handles navigation. SQLite stores the ledger and uses versioned migrations, so shops can record transactions when connectivity drops. Amounts are stored as integer minor units to avoid floating-point rounding. CSV export and JSON backup let a shop take its data off the device.
+
+See the decisions on [local SQLite storage](docs/decisions/0002-offline-first-sqlite.md) and [money representation](docs/decisions/0003-money-as-integer-minor-units.md).
